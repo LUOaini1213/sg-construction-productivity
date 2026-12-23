@@ -1,10 +1,10 @@
 {
-  "note": "Single figures quoted from BCA web pages and media releases, with citation. No tables were copied. Retrieved 2026-11-11.",
+  "note": "Single figures quoted from BCA web pages and media releases, with citation. No tables were copied. Retrieved 2026-11-11 unless 'access' gives another date.",
   "figures": [
     {
       "id": "dfma_adoption_2019",
       "value": 31, "unit": "%", "ref_year": 2019, "kind": "adoption",
-      "what": "DfMA adoption rate, built environment sector, as of 2019 (basis not stated in the release)",
+      "what": "DfMA adoption rate, built environment sector, in terms of gross floor area, as of 2019",
       "url": "https://www1.bca.gov.sg/resources/newsroom/good-progress-made-in-key-transformation-focus-areas-for-the-built-environment-sector-supported-by-a-skilled-and-competent-local-core/",
       "location": "BCA media release, 4 March 2020, DfMA paragraph",
       "access": "direct"
@@ -18,12 +18,36 @@
       "access": "direct"
     },
     {
-      "id": "dfma_adoption_2022_release",
-      "value": 44, "unit": "%", "ref_year": 2022, "kind": "adoption",
-      "what": "DfMA adoption rate by GFA described as 'today' in the BE ITM release of 6 September 2022 (the reference year is not stated; 2022 is the release year)",
-      "url": "https://www1.bca.gov.sg/resources/newsroom/built-environment-industry-transformation-map-to-facilitate-integration-and-collaborative-breakthrough-across-the-entire-value-chain/",
-      "location": "BCA media release, 6 September 2022, DfMA paragraph",
-      "access": "direct"
+      "id": "dfma_adoption_2017",
+      "value": 19, "unit": "%", "ref_year": 2017, "kind": "adoption",
+      "what": "DfMA adoption 19% in 2017 (basis not stated in the speech)",
+      "url": "https://www1.bca.gov.sg/resources/newsroom/speech-by-mos-tan-kiat-how-at-the-committee-of-supply-debate-2021-seizing-opportunities-to-transform-the-construction-industry/",
+      "location": "Speech by MOS Tan Kiat How, Committee of Supply debate 2021, DfMA paragraph",
+      "access": "direct, 2026-12-23"
+    },
+    {
+      "id": "dfma_adoption_2020",
+      "value": 39, "unit": "%", "ref_year": 2020, "kind": "adoption",
+      "what": "DfMA adoption 39% in 2020 (basis not stated in the speech)",
+      "url": "https://www1.bca.gov.sg/resources/newsroom/speech-by-mos-tan-kiat-how-at-the-committee-of-supply-debate-2021-seizing-opportunities-to-transform-the-construction-industry/",
+      "location": "Speech by MOS Tan Kiat How, Committee of Supply debate 2021, DfMA paragraph",
+      "access": "direct, 2026-12-23"
+    },
+    {
+      "id": "dfma_adoption_2021",
+      "value": 44, "unit": "%", "ref_year": 2021, "kind": "adoption",
+      "what": "DfMA adoption by GFA, 44% in 2021 (the 6 September 2022 BE ITM release calls the same figure 'today')",
+      "url": "https://isomer-user-content.by.gov.sg/338/7f391178-d62a-47f5-b8d8-b07da625cf20/BCA%20AR2023.pdf",
+      "location": "BCA Annual Report 2022/2023, PDF page 6",
+      "access": "direct, 2026-12-23"
+    },
+    {
+      "id": "dfma_adoption_2022",
+      "value": 51, "unit": "%", "ref_year": 2022, "kind": "adoption",
+      "what": "DfMA adoption by GFA, 51% in 2022",
+      "url": "https://isomer-user-content.by.gov.sg/338/7f391178-d62a-47f5-b8d8-b07da625cf20/BCA%20AR2023.pdf",
+      "location": "BCA Annual Report 2022/2023, PDF page 6",
+      "access": "direct, 2026-12-23"
     },
     {
       "id": "dfma_adoption_2023",
@@ -48,6 +72,62 @@
       "url": "https://www1.bca.gov.sg/docs/default-source/docs-corp-news-and-publications/media-releases/bca-media-factsheet---mnd-cos-2025.pdf",
       "location": "BCA media factsheets, MND Committee of Supply 2025, Annex A, page 3, para 5",
       "access": "Wayback Machine snapshot 20260208015325 (live URL returned 404 on 2026-11-11)"
+    },
+    {
+      "id": "site_productivity_2010",
+      "value": 0.381, "unit": "m2 per man-day", "ref_year": 2010, "kind": "site_productivity",
+      "what": "BCA industry overall site productivity: floor area built per site man-day (8 h), building projects, on-site works only",
+      "url": "https://file.go.gov.sg/site-productivity.pdf",
+      "location": "BCA 'Measuring Project Productivity', Table 1a",
+      "access": "direct, 2026-12-23"
+    },
+    {
+      "id": "site_productivity_2017",
+      "value": 0.428, "unit": "m2 per man-day", "ref_year": 2017, "kind": "site_productivity",
+      "what": "BCA industry overall site productivity: floor area built per site man-day (8 h), building projects, on-site works only",
+      "url": "https://file.go.gov.sg/site-productivity.pdf",
+      "location": "BCA 'Measuring Project Productivity', Table 1a",
+      "access": "direct, 2026-12-23"
+    },
+    {
+      "id": "site_productivity_2019",
+      "value": 0.448, "unit": "m2 per man-day", "ref_year": 2019, "kind": "site_productivity",
+      "what": "BCA industry overall site productivity: floor area built per site man-day (8 h), building projects, on-site works only",
+      "url": "https://file.go.gov.sg/site-productivity.pdf",
+      "location": "BCA 'Measuring Project Productivity', Table 1a",
+      "access": "direct, 2026-12-23"
+    },
+    {
+      "id": "site_productivity_2020",
+      "value": 0.455, "unit": "m2 per man-day", "ref_year": 2020, "kind": "site_productivity",
+      "what": "BCA industry overall site productivity: floor area built per site man-day (8 h), building projects, on-site works only",
+      "url": "https://file.go.gov.sg/site-productivity.pdf",
+      "location": "BCA 'Measuring Project Productivity', Table 1a",
+      "access": "direct, 2026-12-23"
+    },
+    {
+      "id": "site_productivity_2021",
+      "value": 0.451, "unit": "m2 per man-day", "ref_year": 2021, "kind": "site_productivity",
+      "what": "BCA industry overall site productivity: floor area built per site man-day (8 h), building projects, on-site works only",
+      "url": "https://file.go.gov.sg/site-productivity.pdf",
+      "location": "BCA 'Measuring Project Productivity', Table 1a",
+      "access": "direct, 2026-12-23"
+    },
+    {
+      "id": "site_productivity_non_landed_2021",
+      "value": 0.395, "unit": "m2 per man-day", "ref_year": 2021, "kind": "site_productivity_category",
+      "what": "BCA project productivity, private residential (non-landed): floor area built per site man-day (8 h), on-site works only",
+      "url": "https://file.go.gov.sg/site-productivity.pdf",
+      "location": "BCA 'Measuring Project Productivity', Table 1b",
+      "access": "direct, 2026-12-23"
+    },
+    {
+      "id": "site_productivity_hdb_2021",
+      "value": 0.554, "unit": "m2 per man-day", "ref_year": 2021, "kind": "site_productivity_category",
+      "what": "BCA project productivity, public housing (HDB): floor area built per site man-day (8 h), on-site works only",
+      "url": "https://file.go.gov.sg/site-productivity.pdf",
+      "location": "BCA 'Measuring Project Productivity', Table 1b",
+      "access": "direct, 2026-12-23"
     },
     {
       "id": "ppvc_saving_upper",
@@ -76,7 +156,7 @@
     {
       "id": "ppvc_time_saving_months_high",
       "value": 2, "unit": "months", "ref_year": null, "kind": "benefit_typical",
-      "what": "On average PPVC projects achieved 1 to 2 months of time savings over conventional methods (upper end)",
+      "what": "On average PPVC projects achieved 1 to 2 months of time savings over conventional methods (upper end); the page adds that some projects achieved 4 months or more",
       "url": "https://www1.bca.gov.sg/growth-and-transformation/productivity/design-for-manufacturing-and-assembly-dfma/prefabricated-prefinished-volumetric-construction-ppvc/",
       "location": "BCA PPVC page (page dated 1 October 2026)",
       "access": "direct"
@@ -84,7 +164,7 @@
     {
       "id": "ppvc_case_manpower",
       "value": 20, "unit": "%", "ref_year": null, "kind": "benefit_case",
-      "what": "PPVC case study on the BCA page: up to 20% manpower savings at project level (with up to 4 months time savings)",
+      "what": "PPVC case study on the BCA page: 20% manpower savings at project level (with up to 4 months of time savings)",
       "url": "https://www1.bca.gov.sg/growth-and-transformation/productivity/design-for-manufacturing-and-assembly-dfma/prefabricated-prefinished-volumetric-construction-ppvc/",
       "location": "BCA PPVC page, case study section (page dated 1 October 2026)",
       "access": "direct"

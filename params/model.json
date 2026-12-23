@@ -1,5 +1,5 @@
 {
-  "note": "Illustrative model of one hypothetical residential block. kind=assumption means a labelled assumption chosen by the author (not calibrated to any project) and swept over [low, high]; kind=cited means the bound comes from data/bca_figures.json. Factory (off-site) labour is outside the model.",
+  "note": "Illustrative model of one hypothetical residential block. kind=assumption means a labelled assumption chosen by the author (not calibrated to any project) and swept over [low, high]; kind=cited means the bound comes from data/bca_figures.json. Factory (off-site) labour is outside the model. Durations are calendar days.",
   "monte_carlo": {"samples": 2000, "seed": 20261111, "distribution": "triangular(low, value, high) for every assumption, independently"},
   "params": {
     "floors":                    {"value": 16,   "low": 10,   "high": 30,   "unit": "storeys", "kind": "assumption", "note": "typical-floor storeys above the podium/substructure"},

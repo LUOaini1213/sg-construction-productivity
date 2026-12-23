@@ -41,14 +41,19 @@ def test_trend_headlines(recomputed):
     assert t["cagr_va_per_hour_2019_latest_pct"] == pytest.approx(100 * ((18.3837 / 18.421) ** (1 / 6) - 1), abs=1e-6)
 
 
+def test_latest_year_just_below_2019(recomputed):
+    t = recomputed["productivity_trend.json"]  # README wording
+    assert 0.99 * t["va_per_hour_2019"] < t["va_per_hour_latest"] < t["va_per_hour_2019"]
+
+
 def test_dfma_correlation_matches_statistics_module(recomputed):
     d = recomputed["dfma_evidence.json"]
     xs = [p["adoption_pct"] for p in d["adoption_points"]]
     ys = [p["va_per_hour"] for p in d["adoption_points"]]
     assert d["pearson_r"] == pytest.approx(statistics.correlation(xs, ys), abs=1e-6)
-    assert abs(d["pearson_r"]) < d["r_critical_5pct_df2"]
-    assert d["n_points"] == 4 and d["adoption_change_pts"] == 37
-    assert d["va_per_hour_change_pct_same_years"] == pytest.approx(100 * (17.9345 / 18.421 - 1), abs=1e-6)
+    assert abs(d["pearson_r"]) < d["r_critical_5pct"]
+    assert d["n_points"] == 7 and d["adoption_change_pts"] == 49
+    assert d["va_per_hour_change_pct_same_years"] == pytest.approx(100 * (17.9345 / 17.3999 - 1), abs=1e-6)
 
 
 def test_demand_shares(recomputed):
@@ -58,3 +63,24 @@ def test_demand_shares(recomputed):
     assert d["contracts_awarded_growth_2019_latest_pct"] == pytest.approx(100 * (50656.1 / 33523.8 - 1), abs=1e-6)
     assert d["cmp_2019_to_2020_pct"] == pytest.approx(100 * (311100 / 370100 - 1), abs=1e-6)
     assert math.isclose(d["cmp_latest"], 415000)
+
+
+def test_adoption_years_and_critical_value(recomputed):
+    d = recomputed["dfma_evidence.json"]
+    assert d["r_critical_5pct"] == 0.754  # n = 7, 5 degrees of freedom
+    calm = [p for p in d["adoption_points"] if p["year"] not in (2020, 2021)]
+    assert d["n_points_excl_covid"] == len(calm) == 5
+    assert d["pearson_r_excl_covid"] == pytest.approx(
+        statistics.correlation([p["adoption_pct"] for p in calm], [p["va_per_hour"] for p in calm]), abs=1e-6)
+    # the README says the sign depends on keeping 2020 and 2021
+    assert d["pearson_r"] > 0 > d["pearson_r_excl_covid"]
+    assert d["va_per_hour_change_pct_2019_to_last"] == pytest.approx(100 * (17.9345 / 18.421 - 1), abs=1e-6)
+
+
+def test_bca_site_productivity_block(recomputed):
+    d = recomputed["dfma_evidence.json"]
+    assert d["bca_site_productivity_m2_per_md"] == {"2010": 0.381, "2017": 0.428, "2019": 0.448, "2020": 0.455,
+                                                    "2021": 0.451}
+    assert d["bca_site_productivity_cagr_2010_2019_pct"] == pytest.approx(100 * ((0.448 / 0.381) ** (1 / 9) - 1), abs=1e-6)
+    assert d["va_per_hour_cagr_2010_2019_pct"] == pytest.approx(100 * ((18.421 / 16.0208) ** (1 / 9) - 1), abs=1e-6)
+    assert d["site_productivity_adoption_overlap_years"] == 4

@@ -29,7 +29,9 @@ def test_ci_yaml_parses_and_runs_pytest_offline():
 
 
 def test_mit_licence():
-    assert (ROOT / "LICENSE").read_text(encoding="utf-8").startswith("MIT License")
+    text = (ROOT / "LICENSE").read_text(encoding="utf-8")
+    assert text.startswith("MIT License") and text.rstrip().endswith("SOFTWARE.")  # nothing appended
+    assert "data/raw/" in (ROOT / "THIRD_PARTY_NOTICES.md").read_text(encoding="utf-8")
 
 
 def test_no_absolute_local_paths_or_private_terms():

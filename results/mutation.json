@@ -1,6 +1,6 @@
 {
  "final": {
-  "date": "2026-11-11",
+  "date": "2026-12-23",
   "killed": 31,
   "survivors": [],
   "total": 31
@@ -187,6 +187,12 @@
   },
   {
    "date": "2026-11-11",
+   "killed": 31,
+   "survivors": [],
+   "total": 31
+  },
+  {
+   "date": "2026-12-23",
    "killed": 31,
    "survivors": [],
    "total": 31

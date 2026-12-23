@@ -1,6 +1,6 @@
 # Sources
 
-All retrieval was done on 2026-11-11 (Singapore time). Raw files are in `data/raw/` with SHA-256 hashes in
+Retrieval was done on 2026-11-11 (Singapore time), except the BCA figures marked 2026-12-23. Raw files are in `data/raw/` with SHA-256 hashes in
 `data/raw/manifest.json`; `scripts/fetch_data.py` repeats the download.
 
 ## Open datasets (committed, Singapore Open Data Licence v1.0)
@@ -25,10 +25,12 @@ Each figure, with the exact sentence location, is in `data/bca_figures.json`.
 
 | Figure | URL | Where |
 |---|---|---|
-| DfMA adoption 31% (2019); 40% target for 2020 | https://www1.bca.gov.sg/resources/newsroom/good-progress-made-in-key-transformation-focus-areas-for-the-built-environment-sector-supported-by-a-skilled-and-competent-local-core/ | media release, 4 March 2020 |
-| DfMA adoption 44% by GFA "today"; 70% by 2025 | https://www1.bca.gov.sg/resources/newsroom/built-environment-industry-transformation-map-to-facilitate-integration-and-collaborative-breakthrough-across-the-entire-value-chain/ | media release, 6 September 2022 |
+| DfMA adoption 31% (2019), by gross floor area; 40% target for 2020 | https://www1.bca.gov.sg/resources/newsroom/good-progress-made-in-key-transformation-focus-areas-for-the-built-environment-sector-supported-by-a-skilled-and-competent-local-core/ | media release, 4 March 2020 |
+| DfMA adoption 19% (2017) and 39% (2020) | https://www1.bca.gov.sg/resources/newsroom/speech-by-mos-tan-kiat-how-at-the-committee-of-supply-debate-2021-seizing-opportunities-to-transform-the-construction-industry/ | Committee of Supply speech, 2021 (read 2026-12-23) |
+| DfMA adoption 44% (2021) and 51% (2022) by GFA | https://isomer-user-content.by.gov.sg/338/7f391178-d62a-47f5-b8d8-b07da625cf20/BCA%20AR2023.pdf | BCA Annual Report 2022/2023, PDF page 6 (read 2026-12-23). The 6 September 2022 BE ITM release gives the same 44% as "today" without a year: https://www1.bca.gov.sg/resources/newsroom/built-environment-industry-transformation-map-to-facilitate-integration-and-collaborative-breakthrough-across-the-entire-value-chain/ |
+| Site productivity, m2 per site man-day: overall 2010, 2017, 2019, 2020, 2021; non-landed residential and HDB 2021 | https://file.go.gov.sg/site-productivity.pdf | "Measuring Project Productivity", Tables 1a and 1b (read 2026-12-23), linked from BCA's "Measuring construction productivity" page. Building projects only; 1 man-day is 8 hours; on-site works only |
 | DfMA adoption about 61% (2023) and 68% (2024) by GFA; 70% target by 2025 | https://www1.bca.gov.sg/docs/default-source/docs-corp-news-and-publications/media-releases/bca-media-factsheet---mnd-cos-2025.pdf | MND COS 2025 media factsheets, Annex A, page 3, para 5. Read from the Wayback Machine snapshot `web.archive.org/web/20260208015325/` of this URL; the live URL returned 404 |
-| PPVC: up to 40% manpower and time savings; up to 30% less time per floor; 1 to 2 months saved on average; case study up to 20% manpower | https://www1.bca.gov.sg/growth-and-transformation/productivity/design-for-manufacturing-and-assembly-dfma/prefabricated-prefinished-volumetric-construction-ppvc/ | BCA PPVC page, dated 1 October 2026 |
+| PPVC: up to 40% manpower and time savings; up to 30% less time per floor; 1 to 2 months saved on average; case study 20% manpower | https://www1.bca.gov.sg/growth-and-transformation/productivity/design-for-manufacturing-and-assembly-dfma/prefabricated-prefinished-volumetric-construction-ppvc/ | BCA PPVC page, dated 1 October 2026 |
 | Prefab MEP: time savings of up to 60% | https://www1.bca.gov.sg/growth-and-transformation/productivity/design-for-manufacturing-and-assembly-dfma/prefabricated-mechanical-electrical-and-plumbing-mep-system/ | BCA Prefab MEP page, dated 1 October 2026 |
 | Mass engineered timber: up to 35% time savings | https://www1.bca.gov.sg/growth-and-transformation/productivity/design-for-manufacturing-and-assembly-dfma/mass-engineered-timber-met/ | BCA MET page, dated 16 March 2026 |
 
@@ -40,12 +42,12 @@ the page text; figures were checked against the quoted sentences, not against sc
 - The data.gov.sg metadata API returns no per-dataset licence field. The Singapore Open Data Licence is the
   site licence; I did not find a dataset-level statement that confirms it for each of the four datasets.
 - The live BCA COS 2025 factsheet URL returned 404; the 61%, 68% and 70% figures come from an archived copy.
-- The reference year of the 44% figure: the September 2022 release says "today" without a year.
-- Whether the four adoption figures use one definition. The 2019 figure does not say "by GFA" and may be on a
-  different basis.
+- Whether the adoption figures use one definition. The 2017 and 2020 figures come from a speech that does not state
+  the basis; the others are by gross floor area.
 - A later BCA figure on whether the 70% target for 2025 was met. A secondary article mentioned 76%; I did not
   find it in a BCA source, so it is not used.
-- Any construction-only foreign-worker series after 2022, and any open site productivity (m2 per man-day)
-  series; neither was found on data.gov.sg.
+- Any construction-only foreign-worker series after 2022, and any BCA site productivity (m2 per
+  man-day) figure after 2021 or split by construction method; none was found.
+- The live annual-report web page returned 404 on 2026-12-23; the PDF copy opened.
 - The project behind BCA's PPVC case-study figure, and how BCA's "up to" figures were measured.
 - Every model parameter in `params/model.json`: these are assumptions, not sourced values.

@@ -129,13 +129,21 @@ def sensitivity(params: dict, scen: str = "ppvc") -> list[dict]:
     return rows
 
 
-def monte_carlo(params: dict, scen: str = "ppvc") -> dict:
+def monte_carlo(params: dict, scen: str = "ppvc", ranges: dict | None = None) -> dict:
+    """Percentiles over random draws of every assumption.
+
+    ranges: {metric: (low or None, high or None)}; adds the share of draws inside each cited range.
+    """
     mc = params["monte_carlo"]
     rng = random.Random(mc["seed"])
     draws = {m: [] for m in HEADLINE + ("time_per_floor_cut_pct", "duration_saving_months")}
+    precast_days, structure_limits = [], 0
     for _ in range(mc["samples"]):
         p = {k: rng.triangular(s["low"], s["high"], s["value"]) for k, s in params["params"].items()}
-        r = compare(p)[scen]
+        res = compare(p)
+        r = res[scen]
+        precast_days.append(res["precast"]["duration_saving_days"])
+        structure_limits += res["conventional"]["bottleneck_trade"] == "structure"
         for m in draws:
             draws[m].append(r[m])
     out = {}
@@ -143,7 +151,14 @@ def monte_carlo(params: dict, scen: str = "ppvc") -> dict:
         xs.sort()
         out[m] = {q: _quantile(xs, q / 100) for q in (5, 50, 95)}
         out[m] = {f"p{q}": v for q, v in out[m].items()}
-    out["samples"] = mc["samples"]
+    n = mc["samples"]
+    out["share_within_cited_pct"] = {
+        m: 100 * sum((lo is None or x >= lo) and (hi is None or x <= hi) for x in draws[m]) / n
+        for m, (lo, hi) in (ranges or {}).items()}
+    precast_days.sort()
+    out["precast_duration_saving_days"] = {f"p{q}": _quantile(precast_days, q / 100) for q in (5, 50, 95)}
+    out["conventional_structure_is_bottleneck_pct"] = 100 * structure_limits / n
+    out["samples"] = n
     return out
 
 
