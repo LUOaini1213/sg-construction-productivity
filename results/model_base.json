@@ -1,4 +1,11 @@
 {
+ "baseline_vs_bca_m2_per_md": {
+  "bca_hdb_2021": 0.554,
+  "bca_non_landed_2021": 0.395,
+  "bca_overall_2021": 0.451,
+  "model_conventional": 0.5,
+  "ppvc_manpower_saving_pct_at_non_landed": 40.416154
+ },
  "checks_against_cited": [
   {
    "cited_high": 40,

@@ -85,3 +85,10 @@ def test_tornado_values_reconcile(recomputed):
 def test_no_dual_axis_and_required_disclaimer():
     assert "yaxis2" not in HTML
     assert "Personal desk study on public data; not a BCA study." in HTML
+
+
+def test_titles_of_narrow_panels_fit_on_the_page(recomputed):
+    # three panels share a row of about 1,100 px, so a longer line is cut off (it once hid the r value)
+    for fid, fig in dashboard.figures(recomputed).items():
+        if fid not in dashboard.WIDE:
+            assert max(len(line) for line in fig.layout.title.text.split("<br>")) <= 46, fid

@@ -50,16 +50,15 @@ def figures(res: dict) -> dict[str, go.Figure]:
     f = go.Figure()
     f.add_scatter(x=s["year"], y=s["va_per_hour"], name="Construction", line={"color": BLUE, "width": 2})
     f.add_scatter(x=s["year"], y=s["va_per_hour_total"], name="Whole economy", line={"color": GREY, "width": 2})
-    f.update_layout(title="Value added per actual hour worked, chained (2015) S$", yaxis_title="S$ per hour")
+    f.update_layout(title="Value added per actual hour worked,<br>chained (2015) S$", yaxis_title="S$ per hour")
     figs["fig_va_hour"] = f
 
     pts = d["adoption_points"]
     f = go.Figure()
     f.add_scatter(x=[p["adoption_pct"] for p in pts], y=[p["va_per_hour"] for p in pts],
                   mode="markers+text", text=[str(p["year"]) for p in pts], textposition="top center",
-                  marker={"color": BLUE, "size": 10}, name="Year", showlegend=False)
-    f.update_layout(title=f"DfMA adoption vs construction VA per hour (n = {d['n_points']}, "
-                          f"r = {d['pearson_r']:.2f})",
+                  marker={"color": BLUE, "size": 10}, name="Year", showlegend=False, cliponaxis=False)
+    f.update_layout(title=f"DfMA adoption vs construction VA per hour<br>(n = {d['n_points']}, r = {d['pearson_r']:.2f})",
                     xaxis_title="DfMA adoption, % (BCA single figures)", yaxis_title="S$ per hour")
     figs["fig_dfma"] = f
 
@@ -68,7 +67,7 @@ def figures(res: dict) -> dict[str, go.Figure]:
     f.add_scatter(x=s2["year"], y=s2["contracts_awarded"], name="Contracts awarded", line={"color": BLUE, "width": 2})
     f.add_scatter(x=s2["year"], y=s2["progress_payments"], name="Progress payments certified",
                   line={"color": ORANGE, "width": 2})
-    f.update_layout(title="Construction demand and output, S$ million (current prices)", yaxis_title="S$ million")
+    f.update_layout(title="Construction demand and output,<br>S$ million (current prices)", yaxis_title="S$ million")
     figs["fig_demand"] = f
 
     names = list(LABEL)

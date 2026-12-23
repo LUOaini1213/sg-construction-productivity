@@ -1,4 +1,5 @@
 {
+ "conventional_structure_is_bottleneck_pct": 28.1,
  "duration_saving_days": {
   "p5": 21.084929,
   "p50": 63.583003,
@@ -14,12 +15,22 @@
   "p50": 38.49182,
   "p95": 46.497508
  },
+ "precast_duration_saving_days": {
+  "p5": 1.352077,
+  "p50": 2.19305,
+  "p95": 31.268953
+ },
  "productivity_ratio": {
   "p5": 1.418911,
   "p50": 1.6258,
   "p95": 1.869072
  },
  "samples": 2000,
+ "share_within_cited_pct": {
+  "duration_saving_months": 34.1,
+  "manpower_saving_pct": 61.45,
+  "time_per_floor_cut_pct": 28.65
+ },
  "time_per_floor_cut_pct": {
   "p5": 14.028845,
   "p50": 38.669044,

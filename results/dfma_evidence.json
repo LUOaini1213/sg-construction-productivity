@@ -1,15 +1,32 @@
 {
- "adoption_change_pts": 37,
- "adoption_first_year": 2019,
+ "adoption_change_pts": 49,
+ "adoption_first_pct": 19,
+ "adoption_first_year": 2017,
+ "adoption_last_pct": 68,
  "adoption_last_year": 2024,
  "adoption_points": [
+  {
+   "adoption_pct": 19,
+   "va_per_hour": 17.3999,
+   "year": 2017
+  },
   {
    "adoption_pct": 31,
    "va_per_hour": 18.421,
    "year": 2019
   },
   {
+   "adoption_pct": 39,
+   "va_per_hour": 14.3964,
+   "year": 2020
+  },
+  {
    "adoption_pct": 44,
+   "va_per_hour": 17.2939,
+   "year": 2021
+  },
+  {
+   "adoption_pct": 51,
    "va_per_hour": 16.9601,
    "year": 2022
   },
@@ -24,6 +41,14 @@
    "year": 2024
   }
  ],
+ "bca_site_productivity_cagr_2010_2019_pct": 1.816228,
+ "bca_site_productivity_m2_per_md": {
+  "2010": 0.381,
+  "2017": 0.428,
+  "2019": 0.448,
+  "2020": 0.455,
+  "2021": 0.451
+ },
  "building_share_of_contracts_latest_pct": 81.661439,
  "building_share_of_payments_latest_pct": 75.366649,
  "cmp_2019_to_2020_pct": -15.941637,
@@ -40,10 +65,12 @@
  "contracts_awarded_growth_2019_latest_pct": 51.104887,
  "contracts_awarded_latest_sgd_m": 50656.1,
  "demand_latest_year": 2025,
- "n_points": 4,
- "pearson_r": -0.289598,
+ "n_points": 7,
+ "n_points_excl_covid": 5,
+ "pearson_r": 0.08265,
+ "pearson_r_excl_covid": -0.16126,
  "progress_payments_latest_sgd_m": 41865.6,
- "r_critical_5pct_df2": 0.95,
+ "r_critical_5pct": 0.754,
  "series": {
   "contracts_awarded": [
    6639.0,
@@ -187,5 +214,8 @@
    2025
   ]
  },
- "va_per_hour_change_pct_same_years": -2.641008
+ "site_productivity_adoption_overlap_years": 4,
+ "va_per_hour_cagr_2010_2019_pct": 1.563242,
+ "va_per_hour_change_pct_2019_to_last": -2.641008,
+ "va_per_hour_change_pct_same_years": 3.072431
 }

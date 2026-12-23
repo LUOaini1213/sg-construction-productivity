@@ -7,8 +7,9 @@ import random
 from . import data
 
 HOURS_PER_MAN_DAY = 8  # conversion assumption, used only to restate VA per hour as VA per man-day equivalent
-# Two-tailed 5% critical value of Pearson r with n - 2 = 2 degrees of freedom (standard table value).
-R_CRIT_DF2 = 0.950
+# Two-tailed 5% critical values of Pearson r by degrees of freedom n - 2 (standard table values).
+R_CRIT_5PCT = {2: 0.950, 3: 0.878, 4: 0.811, 5: 0.754, 6: 0.707}
+COVID_YEARS = (2020, 2021)
 
 
 def cagr(series: dict[int, float], y0: int, y1: int) -> float:
@@ -86,15 +87,20 @@ def productivity_trend() -> dict:
     return out
 
 
+def pearson(xs: list[float], ys: list[float]) -> float:
+    mx, my = sum(xs) / len(xs), sum(ys) / len(ys)
+    return (sum((x - mx) * (y - my) for x, y in zip(xs, ys))
+            / math.sqrt(sum((x - mx) ** 2 for x in xs) * sum((y - my) ** 2 for y in ys)))
+
+
 def dfma_evidence() -> dict:
     figs = {f["id"]: f for f in data.bca_figures()}
     adoption = sorted((f["ref_year"], f["value"]) for f in figs.values() if f["kind"] == "adoption")
     h = data.construction_va_per_hour()
     pairs = [(y, a, h[y]) for y, a in adoption if y in h]
-    xs, ys = [p[1] for p in pairs], [p[2] for p in pairs]
-    mx, my = sum(xs) / len(xs), sum(ys) / len(ys)
-    r = (sum((x - mx) * (y - my) for x, y in zip(xs, ys))
-         / math.sqrt(sum((x - mx) ** 2 for x in xs) * sum((y - my) ** 2 for y in ys)))
+    r = pearson([p[1] for p in pairs], [p[2] for p in pairs])
+    calm = [p for p in pairs if p[0] not in COVID_YEARS]
+    site = {f["ref_year"]: f["value"] for f in figs.values() if f["kind"] == "site_productivity"}
     y0, y1 = pairs[0][0], pairs[-1][0]
     cp = data.contracts_and_payments()
     ca = cp["Contracts Awarded - Total Public & Private Sector"]
@@ -105,10 +111,18 @@ def dfma_evidence() -> dict:
         "adoption_points": [{"year": y, "adoption_pct": a, "va_per_hour": v} for y, a, v in pairs],
         "n_points": len(pairs),
         "adoption_change_pts": pairs[-1][1] - pairs[0][1],
+        "adoption_first_pct": pairs[0][1], "adoption_last_pct": pairs[-1][1],
         "adoption_first_year": y0, "adoption_last_year": y1,
         "va_per_hour_change_pct_same_years": 100 * (pairs[-1][2] / pairs[0][2] - 1),
+        "va_per_hour_change_pct_2019_to_last": 100 * (h[y1] / h[2019] - 1),
         "pearson_r": r,
-        "r_critical_5pct_df2": R_CRIT_DF2,
+        "r_critical_5pct": R_CRIT_5PCT[len(pairs) - 2],
+        "pearson_r_excl_covid": pearson([p[1] for p in calm], [p[2] for p in calm]),
+        "n_points_excl_covid": len(calm),
+        "bca_site_productivity_m2_per_md": {str(y): v for y, v in sorted(site.items())},
+        "bca_site_productivity_cagr_2010_2019_pct": cagr(site, 2010, 2019),
+        "va_per_hour_cagr_2010_2019_pct": cagr(h, 2010, 2019),
+        "site_productivity_adoption_overlap_years": len([y for y, _ in adoption if y in site]),
         "demand_latest_year": last,
         "contracts_awarded_latest_sgd_m": ca["Total"][last],
         "progress_payments_latest_sgd_m": pp["Total"][last],

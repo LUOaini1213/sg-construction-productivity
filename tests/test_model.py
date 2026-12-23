@@ -1,3 +1,5 @@
+import random
+
 import pytest
 
 from scp import data, model
@@ -170,3 +172,40 @@ def test_factory_slower_than_finishing_lengthens_programme(params):
     p["factory_lead_days"], p["factory_modules_per_day"] = 0, 2  # 8 days per floor of modules
     slow = model.scenario(p, "ppvc")
     assert slow["superstructure_days"] > model.scenario(model.values(params), "ppvc")["superstructure_days"]
+
+
+def test_draw_shares_match_an_independent_count(params, recomputed):
+    rng, spec = random.Random(params["monte_carlo"]["seed"]), params["params"]
+    n, mp, fl, mo, limited = params["monte_carlo"]["samples"], 0, 0, 0, 0
+    for _ in range(n):
+        r = model.compare({k: rng.triangular(s["low"], s["high"], s["value"]) for k, s in spec.items()})
+        mp += 20 <= r["ppvc"]["manpower_saving_pct"] <= 40
+        fl += r["ppvc"]["time_per_floor_cut_pct"] <= 30
+        mo += 1 <= r["ppvc"]["duration_saving_months"] <= 2
+        limited += r["conventional"]["takt_days"] == r["conventional"]["lob"]["finish"][0][0]
+    mc = recomputed["model_montecarlo.json"]
+    assert mc["share_within_cited_pct"] == pytest.approx(
+        {"manpower_saving_pct": 100 * mp / n, "time_per_floor_cut_pct": 100 * fl / n,
+         "duration_saving_months": 100 * mo / n})
+    assert mc["conventional_structure_is_bottleneck_pct"] == pytest.approx(100 * limited / n)
+    # README wording: most draws and the median miss BCA's 1 to 2 months
+    assert mo < n / 2 and mc["duration_saving_months"]["p50"] > 2
+
+
+def test_precast_saving_depends_on_the_assumed_structural_cycle(params, recomputed):
+    slow = dict(model.values(params), conv_structure_days=params["params"]["conv_structure_days"]["high"])
+    assert model.compare(slow)["precast"]["duration_saving_days"] == pytest.approx(33)  # base case: 2.1
+    q = recomputed["model_montecarlo.json"]["precast_duration_saving_days"]
+    assert q["p5"] < 2.1 < q["p50"] < 3 and q["p95"] > 30
+
+
+def test_base_block_against_bca_site_productivity(params, recomputed):
+    c = recomputed["model_base.json"]["baseline_vs_bca_m2_per_md"]
+    assert c["bca_non_landed_2021"] < c["model_conventional"] < c["bca_hdb_2021"]
+    kept = 0.20 + 0.35 * 0.45 + 0.15 * 0.50 + 0.30 * 0.35
+    assert c["ppvc_manpower_saving_pct_at_non_landed"] == pytest.approx(
+        100 * (1 - kept - 6 * 16 * 0.395 / 650), abs=1e-5)
+
+
+def test_duration_check_fails_if_days_were_working_days(base):
+    assert base["ppvc"]["duration_saving_months"] < 2 < base["ppvc"]["duration_saving_days"] / (365.25 / 12 * 6 / 7)
